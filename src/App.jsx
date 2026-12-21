@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Home from "./Pages/Public/Home";
@@ -16,6 +17,7 @@ import AdminPayments from "./Pages/Admin/Payments";
 import AdminReports from "./Pages/Admin/Reports";
 import AdminSettings from "./Pages/Admin/Settings";
 import AdminCaregiverRequests from "./Pages/Admin/CaregiverRequests";
+import AdminContactMessages from "./Pages/Admin/ContactMessages";
 
 import CaregiverDashboard from "./Pages/Caregiver/Dashboard";
 import CaregiverMyElderly from "./Pages/Caregiver/MyElderly";
@@ -52,6 +54,7 @@ function ProtectedRoute({ roles, children }) {
   const user = readUser();
 
   if (!token || !user) return <Navigate to="/login" replace />;
+
   if (roles && !roles.includes(user.role)) {
     const home = {
       admin: "/admin/dashboard",
@@ -59,8 +62,10 @@ function ProtectedRoute({ roles, children }) {
       elderly: "/elderly/dashboard",
       family: "/family/dashboard",
     };
+
     return <Navigate to={home[user.role] || "/login"} replace />;
   }
+
   return children;
 }
 
@@ -72,6 +77,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+
+        {/* PUBLIC ROUTES */}
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
@@ -79,43 +86,192 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        <Route path="/admin/dashboard" element={allow(["admin"], <AdminDashboard />)} />
-        <Route path="/admin/users" element={allow(["admin"], <AdminUsers />)} />
-        <Route path="/admin/caregivers" element={allow(["admin"], <AdminCaregivers />)} />
-        <Route path="/admin/elderly" element={allow(["admin"], <AdminElderly />)} />
-        <Route path="/admin/appointments" element={allow(["admin"], <AdminAppointments />)} />
-        <Route path="/admin/payments" element={allow(["admin"], <AdminPayments />)} />
-        <Route path="/admin/reports" element={allow(["admin"], <AdminReports />)} />
-        <Route path="/admin/settings" element={allow(["admin"], <AdminSettings />)} />
-        <Route path="/admin/caregiver-requests" element={allow(["admin"], <AdminCaregiverRequests />)} />
+        {/* ADMIN ROUTES */}
+        <Route
+          path="/admin/dashboard"
+          element={allow(["admin"], <AdminDashboard />)}
+        />
 
-        <Route path="/caregiver/dashboard" element={allow(["caregiver"], <CaregiverDashboard />)} />
-        <Route path="/caregiver/my-elderly" element={allow(["caregiver"], <CaregiverMyElderly />)} />
-        <Route path="/caregiver/care-schedule" element={allow(["caregiver"], <CaregiverCareSchedule />)} />
-        <Route path="/caregiver/appointments" element={allow(["caregiver"], <CaregiverAppointments />)} />
-        <Route path="/caregiver/profile" element={allow(["caregiver"], <CaregiverProfile />)} />
+        <Route
+          path="/admin/users"
+          element={allow(["admin"], <AdminUsers />)}
+        />
 
-        <Route path="/elderly/dashboard" element={allow(["elderly"], <ElderlyDashboard />)} />
-        <Route path="/elderly/book-appointment" element={allow(["elderly"], <ElderlyBookAppointment />)} />
-        <Route path="/elderly/care-schedule" element={allow(["elderly"], <ElderlyCareSchedule />)} />
-        <Route path="/elderly/my-caregivers" element={allow(["elderly"], <ElderlyMyCaregivers />)} />
-        <Route path="/elderly/subscription-plans" element={allow(["elderly"], <ElderlySubscriptionPlans />)} />
-        <Route path="/elderly/emergency-doctors" element={allow(["elderly"], <ElderlyEmergencyDoctors />)} />
-        <Route path="/elderly/family-members" element={allow(["elderly"], <ElderlyFamilyMembers />)} />
-        <Route path="/elderly/profile" element={allow(["elderly"], <ElderlyProfile />)} />
+        <Route
+          path="/admin/caregivers"
+          element={allow(["admin"], <AdminCaregivers />)}
+        />
 
-        <Route path="/family/connected-elderly" element={allow(["family"], <FamilyConnectedElderly />)} />
-        <Route path="/family/dashboard" element={allow(["family"], <FamilyDashboard />)} />
-        <Route path="/family/caregivers" element={allow(["family"], <FamilyCaregivers />)} />
-        <Route path="/family/subscription-plans" element={allow(["family"], <ElderlySubscriptionPlans portal="family" />)} />
-        <Route path="/family/appointments" element={allow(["family"], <ElderlyBookAppointment portal="family" />)} />
+        <Route
+          path="/admin/elderly"
+          element={allow(["admin"], <AdminElderly />)}
+        />
 
-        <Route path="/subscription/success" element={allow(["elderly", "family"], <PaymentSuccess type="subscription" />)} />
-        <Route path="/subscription/cancel" element={allow(["elderly", "family"], <PaymentCancel type="subscription" />)} />
-        <Route path="/appointment/success" element={allow(["elderly", "family"], <PaymentSuccess type="appointment" />)} />
-        <Route path="/appointment/cancel" element={allow(["elderly", "family"], <PaymentCancel type="appointment" />)} />
+        <Route
+          path="/admin/appointments"
+          element={allow(["admin"], <AdminAppointments />)}
+        />
 
+        <Route
+          path="/admin/payments"
+          element={allow(["admin"], <AdminPayments />)}
+        />
+
+        <Route
+          path="/admin/contact-messages"
+          element={allow(["admin"], <AdminContactMessages />)}
+        />
+
+        <Route
+          path="/admin/reports"
+          element={allow(["admin"], <AdminReports />)}
+        />
+
+        <Route
+          path="/admin/settings"
+          element={allow(["admin"], <AdminSettings />)}
+        />
+
+        <Route
+          path="/admin/caregiver-requests"
+          element={allow(["admin"], <AdminCaregiverRequests />)}
+        />
+
+        {/* CAREGIVER ROUTES */}
+        <Route
+          path="/caregiver/dashboard"
+          element={allow(["caregiver"], <CaregiverDashboard />)}
+        />
+
+        <Route
+          path="/caregiver/my-elderly"
+          element={allow(["caregiver"], <CaregiverMyElderly />)}
+        />
+
+        <Route
+          path="/caregiver/care-schedule"
+          element={allow(["caregiver"], <CaregiverCareSchedule />)}
+        />
+
+        <Route
+          path="/caregiver/appointments"
+          element={allow(["caregiver"], <CaregiverAppointments />)}
+        />
+
+        <Route
+          path="/caregiver/profile"
+          element={allow(["caregiver"], <CaregiverProfile />)}
+        />
+
+        {/* ELDERLY ROUTES */}
+        <Route
+          path="/elderly/dashboard"
+          element={allow(["elderly"], <ElderlyDashboard />)}
+        />
+
+        <Route
+          path="/elderly/book-appointment"
+          element={allow(["elderly"], <ElderlyBookAppointment />)}
+        />
+
+        <Route
+          path="/elderly/care-schedule"
+          element={allow(["elderly"], <ElderlyCareSchedule />)}
+        />
+
+        <Route
+          path="/elderly/my-caregivers"
+          element={allow(["elderly"], <ElderlyMyCaregivers />)}
+        />
+
+        <Route
+          path="/elderly/subscription-plans"
+          element={allow(["elderly"], <ElderlySubscriptionPlans />)}
+        />
+
+        <Route
+          path="/elderly/emergency-doctors"
+          element={allow(["elderly"], <ElderlyEmergencyDoctors />)}
+        />
+
+        <Route
+          path="/elderly/family-members"
+          element={allow(["elderly"], <ElderlyFamilyMembers />)}
+        />
+
+        <Route
+          path="/elderly/profile"
+          element={allow(["elderly"], <ElderlyProfile />)}
+        />
+
+        {/* FAMILY ROUTES */}
+        <Route
+          path="/family/connected-elderly"
+          element={allow(["family"], <FamilyConnectedElderly />)}
+        />
+
+        <Route
+          path="/family/dashboard"
+          element={allow(["family"], <FamilyDashboard />)}
+        />
+
+        <Route
+          path="/family/caregivers"
+          element={allow(["family"], <FamilyCaregivers />)}
+        />
+
+        <Route
+          path="/family/subscription-plans"
+          element={allow(
+            ["family"],
+            <ElderlySubscriptionPlans portal="family" />
+          )}
+        />
+
+        <Route
+          path="/family/appointments"
+          element={allow(
+            ["family"],
+            <ElderlyBookAppointment portal="family" />
+          )}
+        />
+
+        {/* PAYMENT ROUTES */}
+        <Route
+          path="/subscription/success"
+          element={allow(
+            ["elderly", "family"],
+            <PaymentSuccess type="subscription" />
+          )}
+        />
+
+        <Route
+          path="/subscription/cancel"
+          element={allow(
+            ["elderly", "family"],
+            <PaymentCancel type="subscription" />
+          )}
+        />
+
+        <Route
+          path="/appointment/success"
+          element={allow(
+            ["elderly", "family"],
+            <PaymentSuccess type="appointment" />
+          )}
+        />
+
+        <Route
+          path="/appointment/cancel"
+          element={allow(
+            ["elderly", "family"],
+            <PaymentCancel type="appointment" />
+          )}
+        />
+
+        {/* FALLBACK */}
         <Route path="*" element={<Navigate to="/" replace />} />
+
       </Routes>
     </BrowserRouter>
   );
