@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none">
+  <rect width="560" height="400" rx="28" fill="#ECFDF5" />
+  <circle cx="470" cy="80" r="70" fill="#A7F3D0" fill-opacity="0.45" />
+  <circle cx="90" cy="330" r="65" fill="#6EE7B7" fill-opacity="0.3" />
+  <rect x="52" y="48" width="456" height="304" rx="22" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="2" />
+  <!-- Left Pillar: Family -->
+  <rect x="82" y="84" width="120" height="230" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+  <circle cx="142" cy="142" r="28" fill="#14532D" fill-opacity="0.12" />
+  <circle cx="142" cy="142" r="18" fill="#059669" />
+  <rect x="106" y="188" width="72" height="10" rx="5" fill="#1E293B" />
+  <rect x="114" y="208" width="56" height="8" rx="4" fill="#94A3B8" />
+  <rect x="102" y="238" width="80" height="24" rx="12" fill="#ECFDF5" />
+  <!-- Center Pillar: Caregiver & Senior -->
+  <rect x="220" y="72" width="120" height="254" rx="18" fill="#14532D" />
+  <circle cx="280" cy="138" r="30" fill="#ECFDF5" />
+  <path d="M280 150C280 150 266 141 266 132.5C266 128.5 269.2 125.5 273 125.5C275.8 125.5 278.2 127 280 129.2C281.8 127 284.2 125.5 287 125.5C290.8 125.5 294 128.5 294 132.5C294 141 280 150 280 150Z" fill="#059669" />
+  <rect x="242" y="190" width="76" height="10" rx="5" fill="#FFFFFF" />
+  <rect x="250" y="210" width="60" height="8" rx="4" fill="#A7F3D0" />
+  <rect x="240" y="244" width="80" height="30" rx="15" fill="#059669" />
+  <!-- Right Pillar: Doctors -->
+  <rect x="358" y="84" width="120" height="230" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+  <circle cx="418" cy="142" r="28" fill="#ECFDF5" />
+  <path d="M418 130V154M406 142H430" stroke="#14532D" stroke-width="4" stroke-linecap="round" />
+  <rect x="382" y="188" width="72" height="10" rx="5" fill="#1E293B" />
+  <rect x="390" y="208" width="56" height="8" rx="4" fill="#94A3B8" />
+  <rect x="378" y="238" width="80" height="24" rx="12" fill="#ECFDF5" />
+</svg>
